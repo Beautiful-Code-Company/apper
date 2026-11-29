@@ -37,8 +37,8 @@ nav.links a:hover,nav.links a[aria-current]{color:var(--ink)}
 .card ul{list-style:none;margin:0;padding:0;border-top:.5px solid var(--line)}
 .card li{padding:10px 0;border-bottom:.5px solid var(--line);font-size:15px;display:flex;gap:10px;align-items:baseline}
 .card li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--ink);flex:none;transform:translateY(-2px)}
-.price{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
-.price b{font:600 16px/1.3 var(--mono);white-space:nowrap}
+.price{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:auto;padding-top:6px}
+.price b{font-weight:600;font-size:16px;line-height:1.3}
 .price span{color:var(--ink2);font-size:14px}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:16px;background:var(--ink);color:var(--inv);font-weight:600;text-decoration:none;font-size:17px}
 .btn.soon{background:transparent;color:var(--ink2);border:1px solid var(--line)}
@@ -74,7 +74,7 @@ footer a{color:var(--ink2)}
 
 /* app pages */
 .card h2 a{text-decoration:none;color:inherit}
-.card .more{font-size:15px;font-weight:600;color:var(--ink);text-underline-offset:3px}
+.card .more{font-size:13px;font-weight:400;color:var(--ink2);text-align:center;text-underline-offset:3px;margin-top:-4px}
 .doc .appicon{width:96px;height:96px;border-radius:22px;border:.5px solid var(--line);display:block;margin-bottom:20px}
 .doc .lead{margin-top:4px}
 .doc .feats{list-style:none;padding:0;margin:8px 0 24px;border-top:.5px solid var(--line)}

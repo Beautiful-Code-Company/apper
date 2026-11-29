@@ -64,7 +64,7 @@ details{border-bottom:.5px solid var(--line)}
 details summary{cursor:pointer;font-weight:600;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
 details summary::-webkit-details-marker{display:none}
 details summary::after{content:"+";font:400 20px/1 var(--sans);color:var(--ink2)}
-details[open] summary::after{content:"−"}
+details[open]>summary::after{content:"−"}
 details p{margin:0 0 14px;color:var(--ink2)}
 footer{padding-block:32px 48px;color:var(--ink2);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
@@ -81,3 +81,18 @@ footer a{color:var(--ink2)}
 .doc .feats li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--ink);flex:none;transform:translateY(-2px)}
 .doc .price{margin:0 0 16px}
 .doc .btn{max-width:360px}
+
+/* one-page app pages: collapsible help and privacy */
+.folds{margin-top:28px;border-top:.5px solid var(--line)}
+details.fold{border-bottom:.5px solid var(--line)}
+details.fold>summary{font-size:20px;letter-spacing:-.01em;padding:20px 0;align-items:center}
+details.fold>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--ink2);border-bottom:2px solid var(--ink2);transform:rotate(45deg) translateY(-3px);transition:transform .2s;flex:none;margin-right:4px}
+details.fold[open]>summary::after{content:"";transform:rotate(-135deg) translate(-2px,-2px)}
+.fold-body{padding-bottom:20px}
+.fold-body h3{font-size:18px;margin:24px 0 6px}
+.fold-body h3:first-child{margin-top:0}
+.fold-body h4{font-size:16px;margin:18px 0 4px}
+.doc .back{display:inline-block;font-size:15px;font-weight:600;text-decoration:none;color:var(--ink2);margin-bottom:16px}
+.doc .back:hover{color:var(--ink)}
+.fold-body>p{color:var(--ink);margin:0 0 12px}
+.fold-body>p.meta{color:var(--ink2)}

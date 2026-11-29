@@ -97,4 +97,10 @@ details.fold[open]>summary::after{content:"";transform:rotate(-135deg) translate
 .fold-body>p{color:var(--ink);margin:0 0 12px}
 .fold-body>p.meta{color:var(--ink2)}
 .doc .more{font-size:13px;color:var(--ink2);text-underline-offset:3px}
-.doc p:has(>.more){margin:8px 0 0}
+.appblock>h2:first-child,.appblock>h3:first-child{margin-top:0}
+.appblock>ul{margin-bottom:0}
+.appblock p:has(>.more){margin:10px 0 0}
+.appblock+.appblock{border-top:.5px solid var(--line);margin-top:48px;padding-top:40px}
+.doc h2+.appblock,.doc h3+.appblock{margin-top:16px}
+.appblock+h2{margin-top:56px}
+.doc details+.appblock{margin-top:48px}

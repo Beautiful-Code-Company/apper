@@ -7,7 +7,7 @@
 <meta name="description" content="Privacy policy for Local Scan, Lift Log and Clean Photo. The apps collect no data.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" href="img/merke.png">
-<link rel="stylesheet" href="style.css?v=20261129f">
+<link rel="stylesheet" href="style.css?v=20261129g">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -32,8 +32,9 @@
   <p>The apps work offline and have no server. What you create in them, such as documents, workouts and photos, is stored only on your iPhone. There are no accounts, no analytics tools, no ads and no tracking. We do not sell or share anything, because we have nothing to share.</p>
 
   <h2>What is stored, and where</h2>
-  <section class="appblock">
-  <h3>Local Scan</h3>
+  <div class="folds">
+  <details class="fold" id="local-scan"><summary>Local Scan</summary>
+  <div class="fold-body">
   <ul>
     <li>The camera is used only while you scan. Scans become PDFs stored on your iPhone with iOS built-in encryption.</li>
     <li>Text on the pages is recognised by the iPhone itself. Nothing is sent anywhere to be read.</li>
@@ -41,9 +42,9 @@
     <li>The Face ID lock is handled by iOS. The app only learns whether unlocking succeeded, never anything about your face.</li>
   </ul>
   <p><a class="more" href="local-scan/#privacy">Details, help and privacy ›</a></p>
-  </section>
-  <section class="appblock">
-  <h3>Lift Log</h3>
+  </div></details>
+  <details class="fold" id="lift-log"><summary>Lift Log</summary>
+  <div class="fold-body">
   <ul>
     <li>Workouts, exercises and routines are stored in a single file on your iPhone.</li>
     <li>The rest timer uses local notifications from the iPhone. No server is involved.</li>
@@ -53,16 +54,17 @@
     <li>Sharing a routine or an image happens only when you tap Share, and only to the person or app you choose. A shared routine contains exercise names, sets and reps, nothing else.</li>
   </ul>
   <p><a class="more" href="lift-log/#privacy">Details, help and privacy ›</a></p>
-  </section>
-  <section class="appblock">
-  <h3>Clean Photo</h3>
+  </div></details>
+  <details class="fold" id="clean-photo"><summary>Clean Photo</summary>
+  <div class="fold-body">
   <ul>
     <li>The app only sees the photos you pick. It never asks for access to your whole library, only permission to add finished images.</li>
     <li>Background removal and cleaning happen on your iPhone. Your originals are left untouched.</li>
     <li>Images the app saves contain no location or other hidden info.</li>
   </ul>
   <p><a class="more" href="clean-photo/#privacy">Details, help and privacy ›</a></p>
-  </section>
+  </div></details>
+  </div>
 
   <h2>Backups</h2>
   <p>App data is included in your iPhone's normal iCloud or Mac backup if you have it turned on. That backup is controlled by Apple and your Apple Account. We have no access to it.</p>
@@ -95,5 +97,8 @@
   <span>Beautiful Code Company · Made in Norway</span>
   <nav><a href="index.html">Apps</a><a href="support.html">Help and contact</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms (Apple EULA)</a></nav>
 </div></footer>
+<script id="fold-open">
+(function(){function o(){var d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS"){d.open=true;d.scrollIntoView();}}o();addEventListener("hashchange",o);})();
+</script>
 </body>
 </html>

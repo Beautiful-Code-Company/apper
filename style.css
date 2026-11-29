@@ -96,3 +96,5 @@ details.fold[open]>summary::after{content:"";transform:rotate(-135deg) translate
 .doc .back:hover{color:var(--ink)}
 .fold-body>p{color:var(--ink);margin:0 0 12px}
 .fold-body>p.meta{color:var(--ink2)}
+.doc .more{font-size:13px;color:var(--ink2);text-underline-offset:3px}
+.doc p:has(>.more){margin:8px 0 0}

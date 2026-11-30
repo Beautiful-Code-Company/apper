@@ -5,6 +5,7 @@ struct Recipe: Codable, Hashable {
     var crew: [Pet] = [Pet.builtIn[0], Pet.builtIn[5]]
     var moveID: String = Move.all[0].id
     var sceneID: String = DanceScene.all[0].id
+    var lookID: String = "none"
     var momentID: String?
     var songID: String = Song.all[0].id
     var format: VideoFormat = .story
@@ -13,11 +14,31 @@ struct Recipe: Codable, Hashable {
     /// Two team colour ids for Game day.
     var teamColors: [String] = ["red", "white"]
 
+    init() {}
+
+    enum CodingKeys: String, CodingKey {
+        case crew, moveID, sceneID, lookID, momentID, songID, format, slots, teamColors
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        crew = try c.decode([Pet].self, forKey: .crew)
+        moveID = try c.decode(String.self, forKey: .moveID)
+        sceneID = try c.decode(String.self, forKey: .sceneID)
+        lookID = try c.decodeIfPresent(String.self, forKey: .lookID) ?? "none"
+        momentID = try c.decodeIfPresent(String.self, forKey: .momentID)
+        songID = try c.decode(String.self, forKey: .songID)
+        format = try c.decode(VideoFormat.self, forKey: .format)
+        slots = try c.decodeIfPresent([String: String].self, forKey: .slots) ?? [:]
+        teamColors = try c.decodeIfPresent([String].self, forKey: .teamColors) ?? ["red", "white"]
+    }
+
     static let maxCrew = 3
     static let maxSlotLength = 20
 
     var move: Move { Move.find(moveID) }
     var scene: DanceScene { DanceScene.find(sceneID) }
+    var look: Look { Look.find(lookID) }
     var moment: Moment? { Moment.find(momentID) }
     var song: Song { Song.find(songID) }
 
@@ -55,7 +76,8 @@ struct Recipe: Codable, Hashable {
         if let moment {
             template = moment.template
         } else {
-            template = "{crew} standing on their hind legs, \(move.action) \(scene.place). Cool and a little dorky, full body in view."
+            let wear = look.wear.isEmpty ? "" : " \(look.wear),"
+            template = "{crew} standing on their hind legs,\(wear) \(move.action) \(scene.place). Cool and a little dorky, full body in view."
         }
         var rest = Substring(template)
         while let open = rest.firstIndex(of: "{"), let close = rest[open...].firstIndex(of: "}") {

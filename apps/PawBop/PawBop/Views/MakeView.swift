@@ -27,6 +27,7 @@ struct MakeView: View {
                     momentSection
                     if recipe.moment == nil {
                         moveSection
+                        lookSection
                         sceneSection
                     }
                     songSection
@@ -96,6 +97,22 @@ struct MakeView: View {
                     ForEach(Move.all) { move in
                         KChip(title: move.title, symbol: move.symbol, isSelected: recipe.moveID == move.id) {
                             maker.recipe.moveID = move.id
+                        }
+                    }
+                }
+            }
+            .scrollClipDisabled()
+        }
+    }
+
+    private var lookSection: some View {
+        VStack(alignment: .leading, spacing: Kjerne.Space.s) {
+            SectionTitle(title: "Pick a look")
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: Kjerne.Space.xs) {
+                    ForEach(Look.all) { look in
+                        KChip(title: look.title, symbol: look.symbol, isSelected: recipe.lookID == look.id) {
+                            maker.recipe.lookID = look.id
                         }
                     }
                 }
@@ -180,6 +197,7 @@ struct MakeView: View {
         maker.recipe.apply(moment: nil)
         maker.recipe.moveID = Move.all.randomElement()!.id
         maker.recipe.sceneID = DanceScene.all.randomElement()!.id
+        maker.recipe.lookID = Look.all.randomElement()!.id
         maker.recipe.songID = Song.all.randomElement()!.id
     }
 }

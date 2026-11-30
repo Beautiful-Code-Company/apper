@@ -10,9 +10,23 @@ export const moves: Record<string, string> = {
   victory: "doing a happy victory dance, jumping and spinning",
   conga: "dancing in a conga line, one behind the other",
   sprinkler: "doing the sprinkler dance move",
+  formation: "standing shoulder to shoulder in a tight line facing the camera, dancing perfectly in sync",
+  selfie: "taking a wide-angle selfie with a phone, then dancing into the frame",
+};
+
+// Outfits and props. Small and funny, never a brand or logo.
+export const looks: Record<string, string> = {
+  none: "",
+  cool: "wearing dark sunglasses and a chunky gold chain",
+  hoodie: "wearing plain black hoodies",
+  beanie: "wearing knitted beanies",
+  spa: "wearing shower caps and fluffy slippers",
+  party: "wearing paper party hats",
 };
 
 export const scenes: Record<string, string> = {
+  livingroom: "in a cosy real living room with a wooden floor, soft daylight",
+  bathroom: "in a bright modern bathroom with a glass shower behind them",
   studio: "in a clean bright photo studio with a soft grey backdrop",
   backyard: "in a sunny green backyard",
   beach: "on a sandy beach at golden hour",

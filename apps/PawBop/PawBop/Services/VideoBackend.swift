@@ -59,6 +59,7 @@ struct RemoteBackend: VideoBackend {
         let crew: [CrewMember]
         let moveID: String
         let sceneID: String
+        let lookID: String
         let momentID: String?
         let format: String
         let slots: [String: String]
@@ -90,7 +91,7 @@ struct RemoteBackend: VideoBackend {
                 CrewMember(id: pet.id, species: pet.species.rawValue, look: pet.look,
                            photo: photos[pet.id]?.base64EncodedString())
             },
-            moveID: recipe.moveID, sceneID: recipe.sceneID, momentID: recipe.momentID,
+            moveID: recipe.moveID, sceneID: recipe.sceneID, lookID: recipe.lookID, momentID: recipe.momentID,
             format: recipe.format.rawValue, slots: recipe.slots, teamColors: recipe.teamColors,
             transactions: transactions, appAccountToken: Session.installID
         )

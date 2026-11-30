@@ -1,9 +1,10 @@
-import { moves, scenes, moments, teamColors, knownTeams, cleanSlot } from "./catalog";
+import { moves, scenes, looks, moments, teamColors, knownTeams, cleanSlot } from "./catalog";
 
 export type JobInput = {
   crew: { id: string; species: string; look: string; photo?: string | null }[];
   moveID: string;
   sceneID: string;
+  lookID?: string;
   momentID?: string | null;
   format: string;
   slots?: Record<string, string>;
@@ -28,10 +29,14 @@ export function catalogPrompt(input: JobInput) {
   const crewText =
     pets.length === 1 ? capital(pets[0]) : capital(pets.slice(0, -1).join(", ") + " and " + pets[pets.length - 1]);
 
+  // Style from the user's references: photoreal real pets (not cartoon), upright on hind legs,
+  // deadpan serious faces doing silly moves, ordinary homes, phone-video look, vertical framing.
   const style =
-    "Standing upright on hind legs like people, cool and a little dorky, full body in frame, " +
-    "keep each animal's real face, fur colour and markings exactly like the reference images. " +
-    "Bouncy rhythm around 124 bpm, smooth motion, cinematic lighting, sharp high detail, no text.";
+    "Photorealistic real animals, not cartoon, not 3D. Standing upright on hind legs like people, " +
+    "front paws free, full body in frame, facing the camera. Deadpan serious faces while doing silly moves: " +
+    "cool and a little dorky. Keep each animal's real face, fur colour and markings exactly like the reference images. " +
+    "Looks like a real phone video in a real home, soft natural light, eye-level camera, " +
+    "bouncy rhythm around 124 bpm, smooth motion, sharp detail, no text, no logos.";
 
   let text: string;
   const moment = input.momentID ? moments[input.momentID] : undefined;
@@ -51,7 +56,8 @@ export function catalogPrompt(input: JobInput) {
     const move = moves[input.moveID];
     const scene = scenes[input.sceneID];
     if (!move || !scene) throw new Error("Unknown move or scene.");
-    text = `${crewText} ${move} ${scene}. ${style}`;
+    const look = looks[input.lookID ?? "none"] ?? "";
+    text = `${crewText}${look ? `, ${look},` : ""} ${move} ${scene}. ${style}`;
   }
   return { text, crew, aspectRatio: aspect[input.format] ?? "9:16" };
 }

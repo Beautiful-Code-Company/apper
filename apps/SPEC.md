@@ -158,6 +158,23 @@ Settings åpnes fra tannhjul øverst til høyre på Make.
 - Lite «PawBop»-merke nederst i hjørnet, kan slås av i Settings.
 - Metadata merker filen som AI-generert.
 
+### Stilreferanser (Pinterest, 30.11, gjennomgått)
+Bruker delte 15 pins. Fellestrekk vi tar med (bare stil og stemning, aldri en bestemt figur eller video):
+- **Fotoekte dyr, ikke tegnefilm/3D.** Ekte raser (oransje tabby, tuxedo, siameser, tabby, hvit, corgi-blanding).
+- **Står oppreist på bakbena**, hele kroppen synlig, vendt mot kamera, ofte 2–5 dyr **på rad i formasjon**.
+- **Alvorlige, tørre ansikter mens de gjør noe tullete**: kult og klønete samtidig.
+- **Vanlige hjem**: stue med tregulv, bad med glassdusj, sofa, kjøkken. Mykt dagslys, ser ut som en ekte mobilvideo, vertikal 9:16.
+- **Små morsomme rekvisitter**: solbriller og gullkjede, hettegensere, luer, dusjhetter og tøfler, partyhatter/parykker, bursdagskake, telefon/selfie.
+- **Hverdagsøyeblikk** som delbare situasjoner: bursdag, «Friday mood», selfie med gjengen.
+
+Endret i appen og serveren etter dette:
+- Ny valgrad **Pick a look**: As they are, Sunglasses & chain, Hoodies, Beanies, Shower caps, Party hats.
+- Nye scener **Living room** (standard) og **Bathroom**; nye trekk **Line-up** og **Selfie**.
+- Stilteksten i server-prompten sier nå: fotoekte, oppreist, tørre ansikter, ekte hjem, mobilvideo-look, ingen tekst eller logoer.
+- De 6 innebygde karakterbildene lages fotoekte i samme stil.
+
+Bevisst ikke med: logoer og merkenavn (noen pins er reklame for dusjdører med logo på klær), og koreografi kopiert fra kjente sanger/filmer.
+
 ### Inspiration
 - Rutenett med 24–40 ferdige videoer (laget av oss før lansering, ligger på server/CDN, lastes ned ved første visning og caches).
 - Oversikt: rutenett i 2 kolonner med **5-sekunders videoeksempler** (9:16) som spiller av av seg selv i loop, uten lyd. Ingen stillbilder. Under hver video: kort tittel (f.eks. «We won!») og lenken **See prompt**.

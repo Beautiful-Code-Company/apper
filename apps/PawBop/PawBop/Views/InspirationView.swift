@@ -140,11 +140,19 @@ struct PromptSheet: View {
 
                     if recipe.moment == nil {
                         VStack(alignment: .leading, spacing: Kjerne.Space.s) {
-                            SectionTitle(title: "Move and scene")
+                            SectionTitle(title: "Move, look and scene")
                             ScrollView(.horizontal, showsIndicators: false) {
                                 HStack(spacing: Kjerne.Space.xs) {
                                     ForEach(Move.all) { m in
                                         KChip(title: m.title, isSelected: recipe.moveID == m.id) { recipe.moveID = m.id }
+                                    }
+                                }
+                            }
+                            .scrollClipDisabled()
+                            ScrollView(.horizontal, showsIndicators: false) {
+                                HStack(spacing: Kjerne.Space.xs) {
+                                    ForEach(Look.all) { l in
+                                        KChip(title: l.title, isSelected: recipe.lookID == l.id) { recipe.lookID = l.id }
                                     }
                                 }
                             }

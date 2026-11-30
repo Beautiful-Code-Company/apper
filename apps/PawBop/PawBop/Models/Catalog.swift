@@ -51,6 +51,8 @@ struct Move: Identifiable, Hashable {
         Move(id: "victory", title: "Victory dance", symbol: "trophy", action: "doing a victory dance"),
         Move(id: "conga", title: "Conga line", symbol: "person.3", action: "dancing in a conga line"),
         Move(id: "sprinkler", title: "Sprinkler", symbol: "drop", action: "doing the sprinkler"),
+        Move(id: "formation", title: "Line-up", symbol: "person.3.sequence", action: "standing in a tight line, dancing in sync"),
+        Move(id: "selfie", title: "Selfie", symbol: "camera", action: "taking a selfie, then dancing into the frame"),
     ]
 
     static func find(_ id: String) -> Move { all.first { $0.id == id } ?? all[0] }
@@ -63,6 +65,8 @@ struct DanceScene: Identifiable, Hashable {
     let tint: UInt32
 
     static let all: [DanceScene] = [
+        DanceScene(id: "livingroom", title: "Living room", place: "in a cosy living room", tint: 0xE6DCCB),
+        DanceScene(id: "bathroom", title: "Bathroom", place: "in a bright bathroom", tint: 0xDCE3E6),
         DanceScene(id: "studio", title: "Studio", place: "in a clean photo studio", tint: 0xEDEDED),
         DanceScene(id: "backyard", title: "Backyard", place: "in a sunny backyard", tint: 0xB9D7A0),
         DanceScene(id: "beach", title: "Beach", place: "on a beach at sunset", tint: 0xF2C98B),
@@ -72,6 +76,26 @@ struct DanceScene: Identifiable, Hashable {
     ]
 
     static func find(_ id: String) -> DanceScene { all.first { $0.id == id } ?? all[0] }
+}
+
+/// What the pets wear. Inspired by the user's references: small, funny props, never a brand.
+struct Look: Identifiable, Hashable {
+    let id: String
+    let title: String
+    let symbol: String
+    /// Readable, shown in "Your prompt". Empty for no outfit.
+    let wear: String
+
+    static let all: [Look] = [
+        Look(id: "none", title: "As they are", symbol: "pawprint", wear: ""),
+        Look(id: "cool", title: "Sunglasses & chain", symbol: "sunglasses", wear: "wearing sunglasses and a gold chain"),
+        Look(id: "hoodie", title: "Hoodies", symbol: "tshirt", wear: "wearing black hoodies"),
+        Look(id: "beanie", title: "Beanies", symbol: "hat.widebrim", wear: "wearing knitted beanies"),
+        Look(id: "spa", title: "Shower caps", symbol: "shower", wear: "wearing shower caps and fluffy slippers"),
+        Look(id: "party", title: "Party hats", symbol: "party.popper", wear: "wearing party hats"),
+    ]
+
+    static func find(_ id: String) -> Look { all.first { $0.id == id } ?? all[0] }
 }
 
 /// A fill-in slot in a moment's prompt, like "add favorite team here".

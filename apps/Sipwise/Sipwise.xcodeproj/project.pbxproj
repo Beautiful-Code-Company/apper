@@ -221,6 +221,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
+				DEVELOPMENT_TEAM = 6P6L6TV88C;
 				PRODUCT_BUNDLE_IDENTIFIER = com.beautifulcodecompany.sipwise;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -255,6 +256,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
+				DEVELOPMENT_TEAM = 6P6L6TV88C;
 				PRODUCT_BUNDLE_IDENTIFIER = com.beautifulcodecompany.sipwise;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";

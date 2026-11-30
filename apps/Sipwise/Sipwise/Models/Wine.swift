@@ -160,4 +160,7 @@ struct StyleSuggestion: Identifiable, Hashable {
     let type: WineType
     let price: PriceLevel
     let taste: Taste
+
+    static func == (a: StyleSuggestion, b: StyleSuggestion) -> Bool { a.id == b.id }
+    func hash(into h: inout Hasher) { h.combine(id) }
 }

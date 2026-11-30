@@ -1,4 +1,4 @@
-import { moves, scenes, looks, moments, teamColors, knownTeams, cleanSlot } from "./catalog";
+import { moves, scenes, looks, moments, teamColors, knownTeams, cleanSlot, negativePrompt } from "./catalog";
 
 export type JobInput = {
   crew: { id: string; species: string; look: string; photo?: string | null }[];
@@ -18,14 +18,21 @@ const builtInLooks: Record<string, string> = {
 
 const aspect: Record<string, string> = { story: "9:16", post: "9:16", square: "1:1", wide: "16:9" };
 
-export function catalogPrompt(input: JobInput) {
+// hasImage[i] tells if pet i is sent to Kling as a refer_image with id "pet{i+1}".
+// Default: every pet has a picture.
+export function catalogPrompt(input: JobInput, hasImage?: boolean[]) {
   const crew = (input.crew ?? []).slice(0, 3);
   if (crew.length === 0) throw new Error("Pick at least one pet.");
   for (const c of crew) {
     if (!builtInLooks[c.id] && !c.photo) throw new Error("Missing photo.");
     if (c.species !== "cat" && c.species !== "dog") throw new Error("Only cats and dogs.");
   }
-  const pets = crew.map((c, i) => builtInLooks[c.id] ?? `the ${c.species} from reference image ${i + 1}`);
+  // Each pet with a picture is named by its Kling reference id (@pet1, @pet2, @pet3).
+  const pets = crew.map((c, i) => {
+    const withImage = hasImage ? hasImage[i] : true;
+    if (!withImage) return builtInLooks[c.id];
+    return builtInLooks[c.id] ? `@pet${i + 1} (${builtInLooks[c.id]})` : `the ${c.species} in @pet${i + 1}`;
+  });
   const crewText =
     pets.length === 1 ? capital(pets[0]) : capital(pets.slice(0, -1).join(", ") + " and " + pets[pets.length - 1]);
 
@@ -34,7 +41,7 @@ export function catalogPrompt(input: JobInput) {
   const style =
     "Photorealistic real animals, not cartoon, not 3D. Standing upright on hind legs like people, " +
     "front paws free, full body in frame, facing the camera. Deadpan serious faces while doing silly moves: " +
-    "cool and a little dorky. Keep each animal's real face, fur colour and markings exactly like the reference images. " +
+    "cool and a little dorky. Keep each animal's real face, fur colour and markings exactly like its @pet reference image. " +
     "Looks like a real phone video in a real home, soft natural light, eye-level camera, " +
     "bouncy rhythm around 124 bpm, smooth motion, sharp detail, no text, no logos.";
 
@@ -59,6 +66,8 @@ export function catalogPrompt(input: JobInput) {
     const look = looks[input.lookID ?? "none"] ?? "";
     text = `${crewText}${look ? `, ${look},` : ""} ${move} ${scene}. ${style}`;
   }
+  // Kling 4.0 has no negative_prompt field, so the things to avoid go at the end of the prompt.
+  text += ` Avoid: ${negativePrompt}.`;
   return { text, crew, aspectRatio: aspect[input.format] ?? "9:16" };
 }
 

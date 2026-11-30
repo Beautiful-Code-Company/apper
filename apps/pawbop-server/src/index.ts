@@ -4,20 +4,17 @@
 // - Sends jobs to Kling, stores the finished clip for 24 hours, then deletes everything.
 // No accounts, no e-mail, no tracking.
 
-import { SignJWT } from "jose";
 import { catalogPrompt, type JobInput } from "./prompt";
-import { negativePrompt } from "./catalog";
 import { verifyAppleTransaction, type AppleTransaction } from "./apple";
 
 export interface Env {
   KV: KVNamespace;
   BUCKET: R2Bucket;
-  KLING_ACCESS_KEY: string;
-  KLING_SECRET_KEY: string;
+  KLING_API_KEY: string;
   FILE_SIGNING_KEY: string;
   KLING_API_BASE: string;
-  KLING_MODEL: string;
-  KLING_MODE: string;
+  KLING_MODEL_PATH: string;
+  KLING_RESOLUTION: string;
   CLIP_SECONDS: string;
   MAX_JOBS_PER_DAY: string;
   MAX_JOBS_PER_USER_PER_DAY: string;
@@ -120,19 +117,19 @@ async function createJob(request: Request, env: Env): Promise<Response> {
   const spent = await spendCredit(env, account, sub, periodKey);
   if (!spent) return json({ status: "no_credits", remaining: 0 });
 
-  // 4. Build the prompt and send to Kling.
-  let prompt;
+  // 4. Check the request, collect one picture per pet, build the prompt and send to Kling.
   try {
-    prompt = catalogPrompt(body);
+    catalogPrompt(body); // validates pets, move and scene before any upload
   } catch (e) {
     await refundCredit(env, account, periodKey);
     return json({ status: "error", error: (e as Error).message }, 400);
   }
   const id = crypto.randomUUID();
-  const images: string[] = [];
-  for (const member of prompt.crew) {
+  const crew = (body.crew ?? []).slice(0, 3);
+  const images: (string | null)[] = [];
+  for (const member of crew) {
     if (member.photo) {
-      // Keep a copy only so a failed job can be retried by support logic; deleted within 24 h.
+      // Kept only so a failed job can be checked; deleted within 24 h.
       const bytes = Uint8Array.from(atob(member.photo), (c) => c.charCodeAt(0));
       if (bytes.length > 3_000_000) {
         await refundCredit(env, account, periodKey);
@@ -142,13 +139,15 @@ async function createJob(request: Request, env: Env): Promise<Response> {
       images.push(member.photo);
     } else {
       const ref = await env.BUCKET.get(`${env.REFS_PUBLIC_PATH}/${member.id}.jpg`);
-      if (ref) images.push(arrayBufferToBase64(await ref.arrayBuffer()));
+      images.push(ref ? arrayBufferToBase64(await ref.arrayBuffer()) : null);
     }
   }
+  // Pets with a picture are named @pet1, @pet2 ... in the prompt; built-in pets without one are described in words.
+  const prompt = catalogPrompt(body, images.map((i) => i !== null));
 
   let klingTaskId: string;
   try {
-    klingTaskId = await klingCreate(env, images, prompt.text, prompt.aspectRatio);
+    klingTaskId = await klingCreate(env, id, images, prompt.text, prompt.aspectRatio);
   } catch (e) {
     console.error("kling create", e);
     await refundCredit(env, account, periodKey);
@@ -171,7 +170,7 @@ async function pollJob(id: string, env: Env, url: URL): Promise<Response> {
 
   if (job.status === "running") {
     const result = await klingStatus(env, job.klingTaskId).catch(() => null);
-    if (result?.status === "succeed" && result.videoUrl) {
+    if (result?.status === "succeeded" && result.videoUrl) {
       const video = await fetch(result.videoUrl);
       job.videoKey = `videos/${id}.mp4`;
       await env.BUCKET.put(job.videoKey, video.body, { httpMetadata: { contentType: "video/mp4" } });
@@ -267,52 +266,47 @@ async function bump(env: Env, key: string, by = 1, ttl = 3 * 24 * 3600) {
 
 // MARK: - Kling
 
-async function klingToken(env: Env): Promise<string> {
-  const now = Math.floor(Date.now() / 1000);
-  return new SignJWT({ iss: env.KLING_ACCESS_KEY })
-    .setProtectedHeader({ alg: "HS256", typ: "JWT" })
-    .setExpirationTime(now + 1800)
-    .setNotBefore(now - 5)
-    .sign(new TextEncoder().encode(env.KLING_SECRET_KEY));
+// Kling 4.0 Omni Video API: one API key (Bearer), one endpoint per model, results via /tasks.
+function klingHeaders(env: Env): HeadersInit {
+  return { Authorization: `Bearer ${env.KLING_API_KEY}`, "Content-Type": "application/json" };
 }
 
-async function klingCreate(env: Env, images: string[], prompt: string, aspectRatio: string): Promise<string> {
-  const token = await klingToken(env);
-  const single = images.length === 1;
-  const endpoint = single ? "/v1/videos/image2video" : "/v1/videos/multi-image2video";
-  const payload: Record<string, unknown> = {
-    model_name: env.KLING_MODEL,
-    prompt,
-    negative_prompt: negativePrompt,
-    mode: env.KLING_MODE,
-    duration: env.CLIP_SECONDS,
-    aspect_ratio: aspectRatio,
+async function klingCreate(env: Env, jobId: string, images: (string | null)[], prompt: string, aspectRatio: string): Promise<string> {
+  const contents: Record<string, string>[] = [{ type: "prompt", text: prompt }];
+  images.forEach((image, i) => {
+    if (image) contents.push({ type: "refer_image", url: image, id: `pet${i + 1}` });
+  });
+  const payload = {
+    contents,
+    settings: {
+      resolution: env.KLING_RESOLUTION || "720p",
+      duration: Number(env.CLIP_SECONDS) || 5,
+      aspect_ratio: aspectRatio,
+      // 4.0 only offers "native" or "original" (needs an input video). The app replaces the sound anyway.
+      audio: "native",
+    },
+    options: { external_task_id: jobId, watermark_info: { enabled: false } },
   };
-  if (single) payload.image = images[0];
-  else payload.image_list = images.map((image) => ({ image }));
-
-  const res = await fetch(env.KLING_API_BASE + endpoint, {
+  const res = await fetch(`${env.KLING_API_BASE}/omni-video/${env.KLING_MODEL_PATH || "kling-4.0"}`, {
     method: "POST",
-    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    headers: klingHeaders(env),
     body: JSON.stringify(payload),
   });
-  const data = (await res.json()) as { code: number; message?: string; data?: { task_id: string } };
-  if (data.code !== 0 || !data.data?.task_id) throw new Error(`Kling: ${data.code} ${data.message}`);
-  await env.KV.put(`kling-endpoint:${data.data.task_id}`, endpoint, { expirationTtl: 2 * 24 * 3600 });
-  return data.data.task_id;
+  const data = (await res.json().catch(() => ({}))) as { code?: number; message?: string; data?: { id?: string } };
+  if (data.code !== 0 || !data.data?.id) throw new Error(`Kling: ${res.status} ${data.code} ${data.message}`);
+  return data.data.id;
 }
 
 async function klingStatus(env: Env, taskId: string): Promise<{ status: string; videoUrl?: string }> {
-  const endpoint = (await env.KV.get(`kling-endpoint:${taskId}`)) ?? "/v1/videos/multi-image2video";
-  const res = await fetch(`${env.KLING_API_BASE}${endpoint}/${taskId}`, {
-    headers: { Authorization: `Bearer ${await klingToken(env)}` },
-  });
+  const res = await fetch(`${env.KLING_API_BASE}/tasks?task_ids=${encodeURIComponent(taskId)}`, { headers: klingHeaders(env) });
   const data = (await res.json()) as {
     code: number;
-    data?: { task_status: string; task_result?: { videos?: { url: string }[] } };
+    data?: { id: string; status: string; outputs?: { type: string; url?: string }[] }[];
   };
-  if (data.code !== 0 || !data.data) throw new Error("Kling status error");
-  return { status: data.data.task_status, videoUrl: data.data.task_result?.videos?.[0]?.url };
+  const task = data.data?.find((t) => t.id === taskId) ?? data.data?.[0];
+  if (data.code !== 0 || !task) throw new Error("Kling status error");
+  // status: submitted | processing | succeeded | failed
+  return { status: task.status, videoUrl: task.outputs?.find((o) => o.type === "video")?.url };
 }
 
 // MARK: - Files

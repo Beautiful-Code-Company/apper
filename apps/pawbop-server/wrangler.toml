@@ -9,9 +9,11 @@ crons = ["17 * * * *"]
 
 [vars]
 KLING_API_BASE = "https://api-singapore.klingai.com"
-KLING_MODEL = "kling-v1-6"
+# Kling 4.0 / 4.0 Flash (the prepaid packages only cover these). Check the exact model name in Kling's API docs.
+KLING_MODEL = "kling-v4"
 KLING_MODE = "pro"
-CLIP_SECONDS = "10"
+# 5 seconds while testing (saves units); the app loops it. Raise to 8-10 for launch if quality is worth it.
+CLIP_SECONDS = "5"
 MAX_JOBS_PER_DAY = "300"
 MAX_JOBS_PER_USER_PER_DAY = "20"
 BUNDLE_ID = "com.beautifulcodecompany.pawbop"

@@ -42,6 +42,13 @@ Vi kan ikke bruke eksisterende sanger, navnet eller teksten. Det er opphavsrett,
 
 **Server:** én liten mellomtjeneste (Cloudflare Workers + R2-lagring). Den holder API-nøklene hemmelig (de skal aldri ligge i appen), sjekker at brukeren har kjøpt via StoreKit, teller kreditter, og sletter opplastede bilder og videoer automatisk etter 24 timer. Kostnad: ca. $5/mnd.
 
+### Oppdatering 30.11: Kling 4.0
+Kling sine forhåndsbetalte pakker gjelder bare **Kling 4.0 og 4.0 Flash** (ikke 3.0). Bruker kjøpte prøvepakken: $9, 64 enheter, 30 dager, $0,14 per enhet. Kling 4.0 faktureres per sekund video.
+- Anslag (fra offentlige prislister, må sjekkes mot Kling sin side): 4.0 i 1080p ca. $0,24/s, 4.0 Flash i 720p ca. $0,09/s.
+- Et 5-sekunders klipp blir da ca. $1,20 (4.0, 1080p) eller ca. $0,47 (Flash, 720p). Et 8-sekunders 1080p-klipp ca. $1,90, altså dobbelt så dyrt som første anslag ($0,90).
+- Testing: 5-sekunders klipp (appen looper dem). Vi sammenligner 4.0 og 4.0 Flash på 5–6 videoer hver.
+- **Prisene i appen vurderes på nytt etter testen.** Blir 4.0 i 1080p valgt, må enten taket ned (f.eks. 4 videoer/uke) eller prisen opp. Flash 720p + oppskalering på telefonen holder dagens priser.
+
 ### Prismodell (anbefalt)
 
 Hver video koster oss ca. $0,90. Apple tar 15 % (Small Business Program). Derfor må hver betalt plan ha et **tak på antall videoer**, ellers taper vi på ivrige brukere.

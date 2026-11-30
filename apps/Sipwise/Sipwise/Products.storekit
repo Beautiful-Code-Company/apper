@@ -1,0 +1,79 @@
+{
+  "identifier": "5C1A9F32",
+  "nonRenewingSubscriptions": [],
+  "products": [],
+  "settings": {
+    "_applicationInternalID": "6760000000",
+    "_failTransactionsEnabled": false,
+    "_locale": "nb",
+    "_storefront": "NOR",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [
+    {
+      "id": "21760001",
+      "localizations": [],
+      "name": "Sipwise Pro",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "249.0",
+          "familyShareable": true,
+          "groupNumber": 1,
+          "internalID": "6760000011",
+          "introductoryOffer": {
+            "internalID": "6760000013",
+            "numberOfPeriods": 1,
+            "paymentMode": "free",
+            "subscriptionPeriod": "P1W"
+          },
+          "localizations": [
+            {
+              "description": "All picks, Identify and Ask, billed yearly.",
+              "displayName": "Pro yearly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.beautifulcodecompany.sipwise.pro.yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Pro yearly",
+          "subscriptionGroupID": "21760001",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "39.0",
+          "familyShareable": true,
+          "groupNumber": 2,
+          "internalID": "6760000012",
+          "localizations": [
+            {
+              "description": "All picks, Identify and Ask, billed monthly.",
+              "displayName": "Pro monthly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.beautifulcodecompany.sipwise.pro.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Pro monthly",
+          "subscriptionGroupID": "21760001",
+          "type": "RecurringSubscription",
+          "winbackOffers": [],
+          "introductoryOffer": {
+            "internalID": "6760000014",
+            "numberOfPeriods": 1,
+            "paymentMode": "free",
+            "subscriptionPeriod": "P1W"
+          }
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

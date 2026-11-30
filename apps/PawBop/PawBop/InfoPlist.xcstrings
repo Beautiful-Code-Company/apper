@@ -1,0 +1,10 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleDisplayName" : { "extractionState" : "manual", "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "PawBop" } } } },
+    "CFBundleName" : { "extractionState" : "manual", "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "PawBop" } } } },
+    "NSCameraUsageDescription" : { "extractionState" : "manual", "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "PawBop uses the camera to take a photo of your pet." } } } },
+    "NSPhotoLibraryAddUsageDescription" : { "extractionState" : "manual", "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "PawBop saves your finished videos to your photo library." } } } }
+  },
+  "version" : "1.0"
+}

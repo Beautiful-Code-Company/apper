@@ -1,0 +1,30 @@
+name = "pawbop"
+main = "src/index.ts"
+compatibility_date = "2024-11-27"
+compatibility_flags = ["nodejs_compat"]
+
+# Delete uploads and videos older than 24 hours, every hour.
+[triggers]
+crons = ["17 * * * *"]
+
+[vars]
+KLING_API_BASE = "https://api-singapore.klingai.com"
+KLING_MODEL = "kling-v1-6"
+KLING_MODE = "pro"
+CLIP_SECONDS = "10"
+MAX_JOBS_PER_DAY = "300"
+MAX_JOBS_PER_USER_PER_DAY = "20"
+BUNDLE_ID = "com.beautifulcodecompany.pawbop"
+# Where the six built-in character pictures live (uploaded once to the bucket under refs/).
+REFS_PUBLIC_PATH = "refs"
+
+[[kv_namespaces]]
+binding = "KV"
+id = "REPLACE_WITH_KV_ID"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "pawbop-media"
+
+# Secrets (set with `wrangler secret put NAME`, never written in files):
+#   KLING_ACCESS_KEY, KLING_SECRET_KEY, FILE_SIGNING_KEY

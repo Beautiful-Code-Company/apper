@@ -27,7 +27,7 @@ nav.links a:hover,nav.links a[aria-current]{color:var(--ink)}
 .lead{font-size:clamp(18px,2.2vw,21px);color:var(--ink2);max-width:36em;margin:0}
 .facts{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;padding:0;list-style:none}
 .facts li{font:500 13px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:6px;padding:8px 10px}
-.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-bottom:clamp(32px,6vw,72px)}
+.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-bottom:clamp(32px,6vw,72px)}
 @media(max-width:860px){.apps{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--surface);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px}
 .card img.icon{width:72px;height:72px;border-radius:16px;border:.5px solid var(--line)}
